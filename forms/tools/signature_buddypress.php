@@ -12,7 +12,12 @@ if ( ! defined( 'ABSPATH' ) ) {
     <span class="description">
         <?php echo sprintf( esc_html__( 'Signature length is limited to %s characters.', 'gd-bbpress-tools' ), ( $this->max_length ?? 512 ) ); ?><br/>
         <?php
-        /** This action is documented in forms/tools/signature_bbpress.php. */
+        /**
+         * Fires after the signature length notice in the BuddyPress profile form.
+         *
+         * Callbacks can output additional guidance inside the field description.
+         * The same action fires in the bbPress signature form.
+         */
         do_action( 'bbp_user_edit_signature_info' );
         ?>
     </span>

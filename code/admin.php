@@ -158,7 +158,7 @@ class GDBTOAdmin {
 
 	public function enqueue_files() {
 		if ( $this->admin_plugin ) {
-			wp_enqueue_style( 'gd-bbpress-tools', GDBBPRESSTOOLS_URL . "css/admin.css", array(), GDBBPRESSTOOLS_VERSION );
+			wp_enqueue_style( 'gd-bbpress-tools', GDBBPRESSTOOLS_URL . 'build/admin.css', array(), GDBBPRESSTOOLS_VERSION );
 		}
 	}
 

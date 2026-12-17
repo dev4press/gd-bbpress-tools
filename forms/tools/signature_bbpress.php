@@ -11,7 +11,9 @@ if ( ! defined( 'ABSPATH' ) ) {
     <legend><?php bbp_is_user_home() ? esc_html_e( 'Your Forum Signature', 'gd-bbpress-tools' ) : esc_html_e( 'User Forum Signature', 'gd-bbpress-tools' ); ?></legend>
     <?php
     /**
-     * Fires inside the bbPress signature editor, before the signature field.
+     * Fires before the signature field in the bbPress profile form.
+     *
+     * Callbacks can output markup inside the signature fieldset, after its legend.
      */
     do_action( 'bbp_user_edit_before_signature' );
     ?>
@@ -23,7 +25,10 @@ if ( ! defined( 'ABSPATH' ) ) {
                 <?php echo sprintf( esc_html__( 'Signature length is limited to %s characters.', 'gd-bbpress-tools' ), ( $this->max_length ?? 512 ) ); ?><br/>
                 <?php
                 /**
-                 * Fires after the signature length notice in bbPress and BuddyPress profile forms.
+                 * Fires after the signature length notice in the bbPress profile form.
+                 *
+                 * Callbacks can output additional guidance inside the field description.
+                 * The same action fires in the BuddyPress signature form.
                  */
                 do_action( 'bbp_user_edit_signature_info' );
                 ?>
@@ -32,7 +37,9 @@ if ( ! defined( 'ABSPATH' ) ) {
     </div>
     <?php
     /**
-     * Fires inside the bbPress signature editor, after the signature field and its description.
+     * Fires after the signature field and its description in the bbPress profile form.
+     *
+     * Callbacks can output markup before the signature fieldset closes.
      */
     do_action( 'bbp_user_edit_after_signature' );
     ?>

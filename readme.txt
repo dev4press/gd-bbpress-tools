@@ -1,7 +1,7 @@
 === forumTools for bbPress ===
 Contributors: GDragoN
 Donate link: https://www.dev4press.com/plugins/gd-bbpress-tools/
-Stable tag: 4.1
+Stable tag: 4.2
 Tags: dev4press, bbpress, signature, quote, bbcodes
 Requires at least: 6.4
 Requires PHP: 8.0
@@ -80,6 +80,9 @@ bbPress filters the saved reply according to the HTML the reply author can use. 
 On the **BBCodes** tab, limit BBCodes to bbPress content or disable the **Italic** BBCode. The conflict can occur when BuddyPress's Underscore templates are processed as BBCode.
 
 == Upgrade Notice ==
+= 4.2 =
+New BBCodes rendering to prevent potential vulnerability.
+
 = 4.1 =
 Security update for forum signatures. Existing signatures are filtered when displayed. Common formatting remains supported. Custom classes, IDs, and embedded players are removed.
 
@@ -90,6 +93,13 @@ Various security-related updates, improvements and fixes.
 Few updates and improvements.
 
 == Changelog ==
+= 4.2 (2026.12.17) =
+* New: tested with WordPress up to 7.2
+* New: strict BBCodes rendering in topics, replies, and signatures
+* New: reorganized CSS/JS files and build process
+* Edit: document plugin actions and filters in the source code
+* Fix: potential vulnerabilities from running any shortcode in content
+
 = 4.1 (2026.11.25) =
 * New: renamed the plugin to forumTools for bbPress.
 * New: filter for the signature HTML allowlist

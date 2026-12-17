@@ -22,11 +22,8 @@ class GDBTOFront {
 	}
 
 	public function register_scripts_and_styles() : void {
-		$debug = defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG;
-		$files = 'front' . ( $debug ? '' : '.min' );
-
-		wp_register_style( 'gdbto-front', GDBBPRESSTOOLS_URL . 'css/' . $files . '.css', array(), GDBBPRESSTOOLS_VERSION );
-		wp_register_script( 'gdbto-front', GDBBPRESSTOOLS_URL . 'js/' . $files . '.js', array( 'jquery' ), GDBBPRESSTOOLS_VERSION, true );
+		wp_register_style( 'gdbto-front', GDBBPRESSTOOLS_URL . 'build/front.css', array(), GDBBPRESSTOOLS_VERSION );
+		wp_register_script( 'gdbto-front', GDBBPRESSTOOLS_URL . 'build/front.js', array( 'jquery' ), GDBBPRESSTOOLS_VERSION, true );
 	}
 
 	public function include_scripts_and_styles() : void {
