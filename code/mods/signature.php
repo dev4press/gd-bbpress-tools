@@ -77,18 +77,29 @@ class GDBTOModSignature {
 		}
 
 		/**
-		 * Filters the signature editor template for WordPress and bbPress profile forms.
+		 * Filters the PHP template used for the signature field on a WordPress profile screen.
 		 *
-		 * @param string $file Absolute path to the PHP template for the current profile form.
+		 * The same filter runs in the bbPress profile form with its own default template.
+		 * The returned path is included from the signature module.
+		 *
+		 * @param string $file Absolute path to the WordPress profile signature template.
 		 */
-		include_once( apply_filters( 'd4p_bbpresstools_signature_editor_file', GDBBPRESSTOOLS_PATH . 'forms/tools/signature_profile.php' ) );
+		$form = apply_filters( 'd4p_bbpresstools_signature_editor_file', GDBBPRESSTOOLS_PATH . 'forms/tools/signature_profile.php' );
+		include_once( $form );
 	}
 
 	public function editor_form_bbpress() : void {
 		$_signature = d4p_bbp_update_shorthand_bbcodes( bbp_get_displayed_user_field( 'signature' ) );
 		wp_nonce_field( 'gdbbptools_save_signature_' . bbp_get_displayed_user_id(), 'gdbbptools_signature_nonce', false );
 
-		/** This filter is documented in code/mods/signature.php. */
+		/**
+		 * Filters the PHP template used for the signature field on a bbPress profile screen.
+		 *
+		 * The same filter runs in the WordPress profile form with its own default template.
+		 * The returned path is included from the signature module.
+		 *
+		 * @param string $file Absolute path to the bbPress profile signature template.
+		 */
 		$form = apply_filters( 'd4p_bbpresstools_signature_editor_file', GDBBPRESSTOOLS_PATH . 'forms/tools/signature_bbpress.php' );
 		include_once( $form );
 	}
@@ -106,9 +117,12 @@ class GDBTOModSignature {
 				wp_nonce_field( 'gdbbptools_save_signature_' . $user_id, 'gdbbptools_signature_nonce', false );
 
 				/**
-				 * Filters the signature editor template for the configured BuddyPress profile group.
+				 * Filters the PHP template used for the signature field on a BuddyPress profile screen.
 				 *
-				 * @param string $file Absolute path to the BuddyPress PHP template.
+				 * This filter runs when the displayed profile field group matches the signature settings.
+				 * The returned path is included from the signature module.
+				 *
+				 * @param string $file Absolute path to the BuddyPress profile signature template.
 				 */
 				$form = apply_filters( 'd4p_bbpresssignature_bbpress_editor_file', GDBBPRESSTOOLS_PATH . 'forms/tools/signature_buddypress.php' );
 				include_once( $form );
@@ -166,7 +180,7 @@ class GDBTOModSignature {
 		// Keep formatting while excluding IDs, form controls, and classes used by other UI components.
 		$attributes = array(
 			'class' => array(
-				'value_callback' => static function ( $value ) {
+				'value_callback' => static function( $value ) {
 					return preg_match( '/\A(?:d4pbbc-[a-z0-9-]+|d4p-bbt-quote-title|wp-smiley)\z/', $value ) === 1;
 				},
 			),
@@ -175,10 +189,47 @@ class GDBTOModSignature {
 		);
 
 		$tags = array_fill_keys( array(
-			'abbr', 'b', 'br', 'caption', 'cite', 'code', 'dd', 'div', 'dl', 'dt', 'em', 'fieldset',
-			'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'hr', 'i', 'kbd', 'legend', 'li', 'mark', 'p', 'pre',
-			's', 'samp', 'small', 'span', 'strong', 'sub', 'sup', 'table', 'tbody', 'tfoot', 'thead', 'tr',
-			'u', 'ul', 'var',
+			'abbr',
+			'b',
+			'br',
+			'caption',
+			'cite',
+			'code',
+			'dd',
+			'div',
+			'dl',
+			'dt',
+			'em',
+			'fieldset',
+			'h1',
+			'h2',
+			'h3',
+			'h4',
+			'h5',
+			'h6',
+			'hr',
+			'i',
+			'kbd',
+			'legend',
+			'li',
+			'mark',
+			'p',
+			'pre',
+			's',
+			'samp',
+			'small',
+			'span',
+			'strong',
+			'sub',
+			'sup',
+			'table',
+			'tbody',
+			'tfoot',
+			'thead',
+			'tr',
+			'u',
+			'ul',
+			'var',
 		), $attributes );
 
 		$tags['a']          = $attributes + array( 'href' => true, 'rel' => true, 'target' => true );
@@ -190,9 +241,14 @@ class GDBTOModSignature {
 		$tags['th']         = $tags['td'] + array( 'scope' => true );
 
 		/**
-		 * Filters the HTML allowlist for formatted signatures at save and render time.
+		 * Filters the HTML allowed in forum signatures.
 		 *
-		 * @param array $tags Allowed HTML tags and their attributes.
+		 * The allowlist is passed to wp_kses() when saving HTML-enabled signatures and
+		 * when displaying signatures after BBCode rendering.
+		 *
+		 * @since 4.1
+		 *
+		 * @param array $tags Allowed HTML elements keyed to their permitted attributes.
 		 */
 		$tags = apply_filters( 'd4p_bbpresstools_signature_allowed_html', $tags );
 
@@ -231,12 +287,12 @@ class GDBTOModSignature {
 		}
 
 		if ( $sig != '' ) {
-			$sig = convert_smilies( $sig );
-			$sig = convert_chars( $sig );
-			$sig = wpautop( $sig );
-			$sig = shortcode_unautop( $sig );
-			$sig = do_shortcode( $sig );
-			$sig = $this->sanitize_signature_html( $sig );
+			$sig     = convert_smilies( $sig );
+			$sig     = convert_chars( $sig );
+			$sig     = wpautop( $sig );
+			$bbcodes = GDBTOCore::instance()->mod['s'] ?? null;
+			$sig     = $bbcodes ? $bbcodes->render_bbcodes( $sig, true ) : $sig;
+			$sig     = $this->sanitize_signature_html( $sig );
 
 			if ( trim( $sig ) !== '' ) {
 				$content .= '<div class="bbp-signature">' . $sig . '</div>';

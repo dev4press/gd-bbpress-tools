@@ -2,6 +2,13 @@
 
 ## Changelog
 
+### Version: 4.2 (2026.12.17)
+* **new** tested with WordPress up to 7.2
+* **new** strict BBCodes rendering in topics, replies, and signatures
+* **new** reorganized CSS/JS files and build process
+* **edit** document plugin actions and filters in the source code
+* **fix** potential vulnerabilities from running any shortcode in content
+
 ### Version: 4.1 (2026.11.25)
 * **edit** rename the plugin to forumTools for bbPress
 * **new** filter for the signature HTML allowlist

@@ -185,15 +185,20 @@ class GDBTOCore {
 
 	public function init_modules() : void {
 		/**
-		 * Fires during bbPress initialization after forumTools for bbPress loads its enabled modules.
+		 * Fires after forumTools has loaded its enabled modules.
+		 *
+		 * Use this action to register callbacks that depend on those modules. It fires
+		 * on bbp_init at priority 2, before the admin or front-end component is loaded.
 		 */
 		do_action( 'bbtoolbox_init' );
 	}
 
 	public function hook_modules() : void {
 		/**
-		 * Fires during bbPress initialization after forumTools for bbPress initializes its modules
-		 * and loads its admin or front-end component.
+		 * Fires after forumTools has initialized its modules and loaded its main component.
+		 *
+		 * It fires on bbp_init at the default priority, after the admin or front-end
+		 * component is available. The topic views module registers its views here.
 		 */
 		do_action( 'bbtoolbox_core' );
 	}

@@ -94,9 +94,11 @@ if ( ! function_exists( 'd4p_is_bbpress' ) ) {
 		$is = d4p_has_bbpress() && is_bbpress();
 
 		/**
-		 * Filters whether the current request is treated as a bbPress page.
+		 * Filters whether forumTools treats the current request as a bbPress page.
 		 *
-		 * @param bool $is Whether a supported bbPress version recognizes the current page.
+		 * Return true to load forum assets in a context such as a page that embeds a forum.
+		 *
+		 * @param bool $is Whether a supported bbPress installation recognizes the current page.
 		 */
 		return apply_filters( 'd4p_is_bbpress', $is );
 	}

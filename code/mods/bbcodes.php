@@ -4,6 +4,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/bbcode-renderer.php';
+
 class GDBTOModShortcodes {
 	private array $advanced = array( 'url', 'google', 'youtube', 'note' );
 	private array $shortcodes = array();
@@ -14,6 +16,7 @@ class GDBTOModShortcodes {
 	private bool $bbpress_only;
 
 	private array $list_deactivated;
+	private GDBTOBBCodeRenderer $renderer;
 
 	public function __construct( $bbpress_only = false, $restricted = false, $removal = 'info', $deactivated = array(), $notice = true ) {
 		$this->bbpress_only     = $bbpress_only;
@@ -24,15 +27,23 @@ class GDBTOModShortcodes {
 
 		$this->_init();
 
-		$list = array_keys( $this->shortcodes );
+		$list      = array_keys( $this->shortcodes );
+		$callbacks = array();
 		foreach ( $list as $shortcode ) {
 			$deactivate = in_array( $shortcode, $this->list_deactivated, true );
 
 			if ( ! $deactivate ) {
-				add_shortcode( $shortcode, array( $this, 'shortcode_' . $shortcode ) );
-				add_shortcode( strtoupper( $shortcode ), array( $this, 'shortcode_' . $shortcode ) );
+				$callback                              = array( $this, 'shortcode_' . $shortcode );
+				$callbacks[ $shortcode ]               = $callback;
+				$callbacks[ strtoupper( $shortcode ) ] = $callback;
 			}
 		}
+
+		foreach ( $callbacks as $tag => $callback ) {
+			add_shortcode( $tag, $callback );
+		}
+
+		$this->renderer = new GDBTOBBCodeRenderer( $callbacks );
 
 		if ( $this->notice ) {
 			add_action( 'bbp_theme_before_reply_form_notices', array( $this, 'show_notice' ) );
@@ -44,8 +55,12 @@ class GDBTOModShortcodes {
 			add_filter( 'bbp_new_topic_pre_insert', array( $this, 'restrict_content' ) );
 		}
 
-		add_filter( 'bbp_get_reply_content', 'do_shortcode' );
-		add_filter( 'bbp_get_topic_content', 'do_shortcode' );
+		add_filter( 'bbp_get_reply_content', array( $this, 'render_bbcodes' ) );
+		add_filter( 'bbp_get_topic_content', array( $this, 'render_bbcodes' ) );
+	}
+
+	public function render_bbcodes( string $content, bool $unautop = false ) : string {
+		return $this->renderer->render( $content, $unautop );
 	}
 
 	private function _init() : void {
@@ -205,7 +220,7 @@ class GDBTOModShortcodes {
 		if ( $raw ) {
 			return $content;
 		} else {
-			return do_shortcode( $content );
+			return $this->render_bbcodes( $content );
 		}
 	}
 
@@ -306,9 +321,11 @@ class GDBTOModShortcodes {
 
 	public function strip_advanced( $content ) {
 		/**
-		 * Filters which BBCodes are removed when advanced BBCodes are restricted.
+		 * Filters the BBCode names removed from new topics and replies by the advanced BBCode restriction.
 		 *
-		 * @param string[] $advanced BBCode names, without brackets.
+		 * This list applies when the author is subject to the advanced BBCode restriction.
+		 *
+		 * @param string[] $advanced BBCode tag names without square brackets.
 		 */
 		$pattern = $this->_regex( apply_filters( 'd4p_bbpresstools_bbcode_advanced_list', $this->advanced ) );
 
@@ -331,7 +348,10 @@ class GDBTOModShortcodes {
 		}
 
 		/**
-		 * Fires inside the BBCode notice paragraph on topic and reply forms, after the default text.
+		 * Fires inside the BBCode notice on the topic and reply forms.
+		 *
+		 * Callbacks can output additional text or inline markup after the standard notice,
+		 * including the advanced BBCode restriction message when it applies.
 		 */
 		do_action( 'd4p_bbpresstools_bbcode_notice' );
 

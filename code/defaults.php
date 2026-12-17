@@ -6,9 +6,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class GDBTODefaults {
 	public array $default_options = array(
-		'version'                                => '4.1',
-		'date'                                   => '2026.11.25.',
-		'build'                                  => 2510,
+		'version'                                => '4.2',
+		'date'                                   => '2026.12.17.',
+		'build'                                  => 4200,
 		'status'                                 => 'stable',
 		'product_id'                             => 'gd-bbpress-tools',
 		'edition'                                => 'free',

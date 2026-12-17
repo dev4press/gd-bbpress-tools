@@ -1,5 +1,4 @@
-/*jslint regexp: true, undef: true, sloppy: true, eqeq: true, vars: true, white: true, plusplus: true, maxerr: 50, indent: 4 */
-/*global gdbbPressToolsInit,tinymce,tinyMCE,jQuery*/
+/* global gdbbPressToolsInit, tinymce */
 
 ;(function($, window, document) {
     window.wp = window.wp || {};
