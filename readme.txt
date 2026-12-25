@@ -1,7 +1,7 @@
 === forumTools for bbPress ===
 Contributors: GDragoN
 Donate link: https://www.dev4press.com/plugins/gd-bbpress-tools/
-Stable tag: 4.2
+Stable tag: 4.3
 Tags: dev4press, bbpress, signature, quote, bbcodes
 Requires at least: 6.4
 Requires PHP: 8.0
@@ -79,7 +79,13 @@ bbPress filters the saved reply according to the HTML the reply author can use. 
 = What if the Italic BBCode interferes with BuddyPress Nouveau? =
 On the **BBCodes** tab, limit BBCodes to bbPress content or disable the **Italic** BBCode. The conflict can occur when BuddyPress's Underscore templates are processed as BBCode.
 
+= How do I enable additional shortcodes in the forum? =
+In the **BBCodes** tab, enable BBCodes support and open **Additional Shortcodes**. Enter the exact registered shortcode names separated by commas, without brackets, for example `my_gallery, my_notice`. The list starts empty. Add only shortcodes you trust members to use in topics, replies, and signatures. Signature output still follows the signature HTML allowlist.
+
 == Upgrade Notice ==
+= 4.3 =
+Administrators can allow specific WordPress shortcodes in forum topics, replies, and signatures from the BBCodes tab.
+
 = 4.2 =
 New BBCodes rendering to prevent potential vulnerability.
 
@@ -93,6 +99,10 @@ Various security-related updates, improvements and fixes.
 Few updates and improvements.
 
 == Changelog ==
+= 4.3 (2026.12.25) =
+* New: allow additional shortcodes for topics, replies, and signatures
+* Edit: improve the BBCodes rendering with cached allowlist of shortcodes
+
 = 4.2 (2026.12.17) =
 * New: tested with WordPress up to 7.2
 * New: strict BBCodes rendering in topics, replies, and signatures

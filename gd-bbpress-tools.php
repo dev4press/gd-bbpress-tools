@@ -7,7 +7,7 @@
  * Author:            Milan Petrovic
  * Author URI:        https://www.dev4press.com/
  * Text Domain:       gd-bbpress-tools
- * Version:           4.2
+ * Version:           4.3
  * Requires at least: 6.4
  * Tested up to:      7.2
  * Requires PHP:      8.0

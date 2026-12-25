@@ -108,6 +108,9 @@ class GDBTOAdmin {
 					}
 				}
 
+				$additional_shortcodes = $_POST['bbcodes_additional_shortcodes'] ?? '';
+				$additional_shortcodes = is_string( $additional_shortcodes ) ? wp_unslash( $additional_shortcodes ) : '';
+
 				GDBTOCore::instance()->o['bbcodes_active']              = isset( $_POST['bbcodes_active'] ) ? 1 : 0;
 				GDBTOCore::instance()->o['bbcodes_notice']              = isset( $_POST['bbcodes_notice'] ) ? 1 : 0;
 				GDBTOCore::instance()->o['bbcodes_bbpress_only']        = isset( $_POST['bbcodes_bbpress_only'] ) ? 1 : 0;
@@ -115,6 +118,7 @@ class GDBTOAdmin {
 				GDBTOCore::instance()->o['bbcodes_special_roles']       = d4p_sanitize_basic_array( (array) $_POST['bbcodes_special_roles'] );
 				GDBTOCore::instance()->o['bbcodes_special_action']      = d4p_sanitize_basic( $_POST['bbcodes_special_action'] );
 				GDBTOCore::instance()->o['bbcodes_deactivated']         = $deactivate;
+				GDBTOCore::instance()->o['bbcodes_additional_shortcodes'] = gdbto_parse_shortcode_names( $additional_shortcodes );
 
 				update_option( 'gd-bbpress-tools', GDBTOCore::instance()->o );
 

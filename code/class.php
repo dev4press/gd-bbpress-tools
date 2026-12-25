@@ -147,7 +147,8 @@ class GDBTOCore {
 				! d4p_bbp_is_role( 'bbcodes_special' ),
 				'info',
 				$this->o['bbcodes_deactivated'],
-				$this->o['bbcodes_notice'] == 1 );
+				$this->o['bbcodes_notice'] == 1,
+				$this->o['bbcodes_additional_shortcodes'] );
 		}
 
 		if ( $this->o['toolbar_active'] == 1 && d4p_bbp_is_role( 'toolbar' ) ) {

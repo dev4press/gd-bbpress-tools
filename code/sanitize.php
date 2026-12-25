@@ -4,6 +4,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+function gdbto_parse_shortcode_names( string $input ) : array {
+	$names = array();
+
+	foreach ( explode( ',', $input ) as $name ) {
+		$name = trim( $name );
+
+		if ( $name !== '' && 0 === preg_match( '@[<>&/\[\]\x00-\x20=]@', $name ) ) {
+			$names[] = $name;
+		}
+	}
+
+	return array_values( array_unique( $names ) );
+}
+
 if ( ! function_exists( 'd4p_sanitize_key_expanded' ) ) {
 	function d4p_sanitize_key_expanded( $key ) {
 		$key = strtolower( $key );
