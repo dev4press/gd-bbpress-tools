@@ -6,9 +6,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class GDBTODefaults {
 	public array $default_options = array(
-		'version'                                => '4.2',
-		'date'                                   => '2026.12.17.',
-		'build'                                  => 4200,
+		'version'                                => '4.3',
+		'date'                                   => '2026.12.25.',
+		'build'                                  => 4300,
 		'status'                                 => 'stable',
 		'product_id'                             => 'gd-bbpress-tools',
 		'edition'                                => 'free',
@@ -40,6 +40,7 @@ class GDBTODefaults {
 		'bbcodes_special_roles'                  => null,
 		'bbcodes_special_action'                 => 'info',
 		'bbcodes_deactivated'                    => array(),
+		'bbcodes_additional_shortcodes'          => array(),
 		'signature_active'                       => 1,
 		'signature_length'                       => 512,
 		'signature_super_admin'                  => 1,

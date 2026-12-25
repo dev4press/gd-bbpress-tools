@@ -44,6 +44,21 @@ if ( isset( $_GET["settings-updated"] ) && $_GET["settings-updated"] == "true" )
         </fieldset>
 
         <fieldset>
+            <h3><?php esc_html_e( 'Additional Shortcodes', 'gd-bbpress-tools' ); ?></h3>
+            <table class="form-table">
+                <tbody>
+                <tr>
+                    <th scope="row"><label for="bbcodes_additional_shortcodes"><?php esc_html_e( 'Shortcode names', 'gd-bbpress-tools' ); ?></label></th>
+                    <td>
+                        <input type="text" class="regular-text" id="bbcodes_additional_shortcodes" name="bbcodes_additional_shortcodes" value="<?php echo esc_attr( implode( ', ', $options['bbcodes_additional_shortcodes'] ?? array() ) ); ?>" aria-describedby="bbcodes_additional_shortcodes_description"/>
+                        <p class="description" id="bbcodes_additional_shortcodes_description"><?php esc_html_e( 'Enter comma-separated shortcode names without brackets. With BBCodes active, members can use these shortcodes in topics, replies, and signatures. Add only shortcodes you trust members to use.', 'gd-bbpress-tools' ); ?></p>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </fieldset>
+
+        <fieldset>
             <h3><?php esc_html_e( 'BBCodes New Topic/Reply Notice', 'gd-bbpress-tools' ); ?></h3>
             <p><?php esc_html_e( 'If the BBCodes support is active, you can display notice in the new topic/reply form.', 'gd-bbpress-tools' ); ?></p>
             <table class="form-table">

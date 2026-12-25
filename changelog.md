@@ -2,6 +2,10 @@
 
 ## Changelog
 
+### Version: 4.3 (2026.12.25)
+* **new** allow additional shortcodes for topics, replies, and signatures
+* **edit** improve the BBCodes rendering with cached allowlist of shortcodes
+
 ### Version: 4.2 (2026.12.17)
 * **new** tested with WordPress up to 7.2
 * **new** strict BBCodes rendering in topics, replies, and signatures

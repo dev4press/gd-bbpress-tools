@@ -5,17 +5,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
- * Renders enabled plugin BBCodes using the WordPress shortcode parser.
+ * Renders enabled BBCodes and explicitly allowed WordPress shortcodes.
  */
 class GDBTOBBCodeRenderer {
 	private array $callbacks;
+	private array $additional_shortcodes;
+	private array $registered_shortcodes = array();
+	private array $allowed_shortcodes = array();
 
-	public function __construct( array $callbacks ) {
-		$this->callbacks = $callbacks;
+	public function __construct( array $callbacks, array $additional_shortcodes = array() ) {
+		$this->callbacks             = $callbacks;
+		$this->additional_shortcodes = $additional_shortcodes;
 	}
 
 	/**
-	 * Renders only callbacks that this plugin registered and still owns.
+	 * Renders plugin-owned BBCodes and explicitly allowed registered shortcodes.
 	 *
 	 * @param string $content Content containing BBCodes.
 	 * @param bool   $unautop Whether to remove automatic paragraphs around standalone BBCodes.
@@ -28,13 +32,7 @@ class GDBTOBBCodeRenderer {
 		}
 
 		$registered = $shortcode_tags;
-		$allowed    = array();
-
-		foreach ( $this->callbacks as $tag => $callback ) {
-			if ( ( $registered[ $tag ] ?? null ) === $callback ) {
-				$allowed[ $tag ] = $callback;
-			}
-		}
+		$allowed    = $this->get_allowed_shortcodes( $registered );
 
 		if ( empty( $allowed ) ) {
 			return $content;
@@ -51,5 +49,33 @@ class GDBTOBBCodeRenderer {
 		} finally {
 			$shortcode_tags = $registered;
 		}
+	}
+
+	private function get_allowed_shortcodes( array $registered ) : array {
+		// Nested renders see the already-restricted registry.
+		if ( $registered === $this->registered_shortcodes || $registered === $this->allowed_shortcodes ) {
+			return $this->allowed_shortcodes;
+		}
+
+		$allowed = array();
+
+		foreach ( $this->callbacks as $tag => $callback ) {
+			if ( ( $registered[ $tag ] ?? null ) === $callback ) {
+				$allowed[ $tag ] = $callback;
+			}
+		}
+
+		foreach ( $this->additional_shortcodes as $tag ) {
+			$callback = $registered[ $tag ] ?? null;
+
+			if ( is_callable( $callback ) ) {
+				$allowed[ $tag ] = $callback;
+			}
+		}
+
+		$this->registered_shortcodes = $registered;
+		$this->allowed_shortcodes    = $allowed;
+
+		return $allowed;
 	}
 }

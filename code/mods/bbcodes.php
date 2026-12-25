@@ -18,7 +18,7 @@ class GDBTOModShortcodes {
 	private array $list_deactivated;
 	private GDBTOBBCodeRenderer $renderer;
 
-	public function __construct( $bbpress_only = false, $restricted = false, $removal = 'info', $deactivated = array(), $notice = true ) {
+	public function __construct( $bbpress_only = false, $restricted = false, $removal = 'info', $deactivated = array(), $notice = true, array $additional_shortcodes = array() ) {
 		$this->bbpress_only     = $bbpress_only;
 		$this->restricted       = $restricted;
 		$this->removal          = $removal;
@@ -43,7 +43,9 @@ class GDBTOModShortcodes {
 			add_shortcode( $tag, $callback );
 		}
 
-		$this->renderer = new GDBTOBBCodeRenderer( $callbacks );
+		// Keep the built-in BBCode controls authoritative for both registered aliases.
+		$additional_shortcodes = array_diff( $additional_shortcodes, $list, array_map( 'strtoupper', $list ) );
+		$this->renderer        = new GDBTOBBCodeRenderer( $callbacks, $additional_shortcodes );
 
 		if ( $this->notice ) {
 			add_action( 'bbp_theme_before_reply_form_notices', array( $this, 'show_notice' ) );
@@ -165,7 +167,7 @@ class GDBTOModShortcodes {
 			),
 			'quote'      => array(
 				'name' => __( 'Quote', 'gd-bbpress-tools' ),
-				'atts' => array( 'style' => '', 'class' => '', 'raw' => 1 ),
+				'atts' => array( 'style' => '', 'class' => '', 'raw' => 0 ),
 			),
 			'url'        => array(
 				'name' => __( 'URL', 'gd-bbpress-tools' ),
